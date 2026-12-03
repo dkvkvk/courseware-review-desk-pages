@@ -1,0 +1,132 @@
+[
+  {
+    "id": "05-q01",
+    "type": "single",
+    "question": "周期采样的时间间隔通常用什么符号表示？",
+    "options": [
+      "Tₛ",
+      "Kₚ",
+      "e[k]",
+      "Δu[k]"
+    ],
+    "answerIndex": 0,
+    "explanation": "采样周期表示相邻采样的实际时间差。"
+  },
+  {
+    "id": "05-q02",
+    "type": "single",
+    "question": "零阶保持在两次输出更新之间怎样工作？",
+    "options": [
+      "每拍必定回零",
+      "强制按直线插值",
+      "预测未来输出",
+      "保持最近一次输出"
+    ],
+    "answerIndex": 3,
+    "explanation": "零阶保持将离散命令变为分段常值。"
+  },
+  {
+    "id": "05-q03",
+    "type": "single",
+    "question": "PID 中对当前误差直接按比例响应的是？",
+    "options": [
+      "I",
+      "D",
+      "P",
+      "保持器"
+    ],
+    "answerIndex": 2,
+    "explanation": "比例项为 Kₚe[k]。"
+  },
+  {
+    "id": "05-q04",
+    "type": "single",
+    "question": "PID 哪一项累积历史误差？",
+    "options": [
+      "P",
+      "I",
+      "D",
+      "采样器"
+    ],
+    "answerIndex": 1,
+    "explanation": "积分项用过去误差的和近似积分。"
+  },
+  {
+    "id": "05-q05",
+    "type": "single",
+    "question": "离散微分后向差分近似是什么？",
+    "options": [
+      "e[k]+e[k−1]",
+      "(e[k]−e[k−1])/Tₛ",
+      "Tₛ/e[k]",
+      "e[k]×Tₛ"
+    ],
+    "answerIndex": 1,
+    "explanation": "用相邻两次误差变化量除以时间间隔。"
+  },
+  {
+    "id": "05-q06",
+    "type": "single",
+    "question": "增量式控制计算得到 Δu 后，总输出怎样更新？",
+    "options": [
+      "旧输出加 Δu",
+      "直接替换成 Δu",
+      "旧输出乘 Δu",
+      "只记录 Δu 而不执行"
+    ],
+    "answerIndex": 0,
+    "explanation": "Δu 是相邻两拍输出之差。"
+  },
+  {
+    "id": "05-q07",
+    "type": "single",
+    "question": "令 Kₚ=2、Kᵢ=0，上一拍误差 3、本拍 2，PI 增量为多少？",
+    "options": [
+      "2",
+      "−1",
+      "4",
+      "−2"
+    ],
+    "answerIndex": 3,
+    "explanation": "只有比例增量，2×(2−3)=−2。"
+  },
+  {
+    "id": "05-q08",
+    "type": "single",
+    "question": "为什么常对微分项做滤波？",
+    "options": [
+      "比例项要求所有输入归零",
+      "积分永远不会累积",
+      "差分容易放大测量噪声",
+      "执行器不能接收连续数值"
+    ],
+    "answerIndex": 2,
+    "explanation": "高频小抖动除以短周期可能成为大噪声。"
+  },
+  {
+    "id": "05-q09",
+    "type": "single",
+    "question": "什么情况称为积分饱和或 windup？",
+    "options": [
+      "采样间隔恰好是 1 s",
+      "每个周期把积分清为 0",
+      "执行器已限幅，积分状态却继续累积",
+      "比例输出超过编码位宽但无积分"
+    ],
+    "answerIndex": 2,
+    "explanation": "累积的积分可能让系统很晚才摆脱饱和。"
+  },
+  {
+    "id": "05-q10",
+    "type": "single",
+    "question": "控制输出允许区间 0 到 10，算出总输出 12 应实际下发什么？",
+    "options": [
+      "12",
+      "10",
+      "0",
+      "2"
+    ],
+    "answerIndex": 1,
+    "explanation": "先执行上限保护，再依据策略调整积分状态。"
+  }
+]

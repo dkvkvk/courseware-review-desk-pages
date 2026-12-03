@@ -1,0 +1,132 @@
+[
+  {
+    "id": "04-q01",
+    "type": "single",
+    "question": "用传递函数定义 G(s)=Y(s)/U(s) 时通常采用什么初始条件？",
+    "options": [
+      "任意非零初始条件都可直接相除",
+      "系统必须没有输入",
+      "输出必须为常数",
+      "零初始条件"
+    ],
+    "answerIndex": 3,
+    "explanation": "传递函数描述零状态输入到输出的关系。"
+  },
+  {
+    "id": "04-q02",
+    "type": "single",
+    "question": "两个线性块串联的等效传递函数如何计算？",
+    "options": [
+      "相除",
+      "取最大值",
+      "相乘",
+      "取平均值"
+    ],
+    "answerIndex": 2,
+    "explanation": "前一块输出正是后一块输入。"
+  },
+  {
+    "id": "04-q03",
+    "type": "single",
+    "question": "同向并联后在求和点相加的两个块，如何合并？",
+    "options": [
+      "传递函数相乘",
+      "传递函数相加",
+      "分母互换",
+      "只保留较大的块"
+    ],
+    "answerIndex": 1,
+    "explanation": "两支路在同一输入下响应相加。"
+  },
+  {
+    "id": "04-q04",
+    "type": "single",
+    "question": "G 为前向、H 为反馈，经典负反馈传递函数是？",
+    "options": [
+      "G/(1+GH)",
+      "G/(1−GH)",
+      "H/(1+G)",
+      "GH/(1+G)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Y=G(R−HY)，移项得到 1+GH。"
+  },
+  {
+    "id": "04-q05",
+    "type": "single",
+    "question": "G(s)=5/(3s+1) 的时间常数是多少？",
+    "options": [
+      "3 s",
+      "5 s",
+      "1 s",
+      "1/3 s"
+    ],
+    "answerIndex": 0,
+    "explanation": "标准分母为 τs+1。"
+  },
+  {
+    "id": "04-q06",
+    "type": "single",
+    "question": "G(s)=2/(4s+1) 的极点位于哪里？",
+    "options": [
+      "s=0.25",
+      "s=−4",
+      "s=2",
+      "s=−0.25"
+    ],
+    "answerIndex": 3,
+    "explanation": "令分母 4s+1=0。"
+  },
+  {
+    "id": "04-q07",
+    "type": "single",
+    "question": "稳定一阶系统在一个时间常数时达到终值变化量约多少？",
+    "options": [
+      "36.8%",
+      "90%",
+      "63.2%",
+      "100%"
+    ],
+    "answerIndex": 2,
+    "explanation": "1−e^(−1)≈0.632。"
+  },
+  {
+    "id": "04-q08",
+    "type": "single",
+    "question": "G(s)=6/(2s+3) 的直流增益是多少？",
+    "options": [
+      "6",
+      "2",
+      "3",
+      "0.5"
+    ],
+    "answerIndex": 1,
+    "explanation": "令 s=0 得 6/3。"
+  },
+  {
+    "id": "04-q09",
+    "type": "single",
+    "question": "一阶对象直流增益为 4，幅值为 2 的阶跃输入，其稳定输出是多少？",
+    "options": [
+      "2",
+      "8",
+      "4",
+      "6"
+    ],
+    "answerIndex": 1,
+    "explanation": "稳态输出为输入幅值乘静态增益。"
+  },
+  {
+    "id": "04-q10",
+    "type": "single",
+    "question": "连续线性传递函数的 BIBO 稳定性主要检查什么？",
+    "options": [
+      "未消去极点是否全在左半平面",
+      "分子是否有任何零点",
+      "系数是否都为整数",
+      "初值是否设为 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "左半平面极点对应衰减模式。"
+  }
+]

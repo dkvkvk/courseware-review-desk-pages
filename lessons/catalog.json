@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "courses": [
+    {
+      "id": "network",
+      "title": "计算机网络",
+      "summary": "从一次通信需要经过哪些设备入手，依次学习信号传输、相邻设备之间的帧、跨网 IP 转发和应用进程之间的传输。",
+      "review": "content/review/network/final-review.md",
+      "chapters": [
+        {
+          "id": "01",
+          "title": "绪论",
+          "summary": "从一次网络请求认识端系统、分组、时延与协议分层。",
+          "minutes": 23,
+          "markdown": "content/chapters/network/01.md",
+          "quiz": "content/quizzes/network/01.json",
+          "preview": {
+            "title": "数据怎样穿过网络",
+            "points": [
+              {
+                "title": "两端运行应用",
+                "text": "浏览器发请求，服务器给响应。"
+              },
+              {
+                "title": "路由器逐跳转发",
+                "text": "每一跳只需决定下一站。"
+              },
+              {
+                "title": "传完和到达",
+                "text": "发送看比特与速率，传播看距离。"
+              }
+            ],
+            "steps": [
+              "画出路径，标出每段链路。",
+              "用 L/R 算发送，用 d/v 算传播。",
+              "按题设加上排队与处理时间。"
+            ],
+            "question": "速率翻倍、距离不变，哪一项时延减半？",
+            "answer": "发送时延减半。传播时延由距离和传播速度决定。"
+          }
+        },
+        {
+          "id": "02",
+          "title": "物理层",
+          "summary": "区分码元与比特，用信道带宽、信噪比和复用理解传输边界。",
+          "minutes": 28,
+          "markdown": "content/chapters/network/02.md",
+          "quiz": "content/quizzes/network/02.json",
+          "preview": {
+            "title": "物理层",
+            "points": [
+              {
+                "title": "Hz",
+                "text": "带宽占多少频率范围。"
+              },
+              {
+                "title": "Baud",
+                "text": "每秒发出多少个码元。"
+              },
+              {
+                "title": "bit/s",
+                "text": "每秒表示多少比特。"
+              }
+            ],
+            "steps": [
+              "圈出带宽、码元速率和信噪比。",
+              "若给 dB，先换算成线性信噪比。",
+              "按题设代入对应模型并核对单位。"
+            ],
+            "question": "每秒发 1,500 个码元，八种码元能表示多少 bit/s？",
+            "answer": "每个码元可表示 3 bit，结果为 4,500 bit/s。"
+          }
+        },
+        {
+          "id": "03",
+          "title": "数据链路层Ⅰ：成帧与可靠传输",
+          "summary": "从帧边界、透明传输到差错检验和重传。",
+          "minutes": 27,
+          "markdown": "content/chapters/network/03.md",
+          "quiz": "content/quizzes/network/03.json",
+          "preview": {
+            "title": "成帧与重传",
+            "points": [
+              {
+                "title": "成帧",
+                "text": "让接收方识别每一帧的起止。"
+              },
+              {
+                "title": "CRC",
+                "text": "检查收到的比特是否可能有错。"
+              },
+              {
+                "title": "停等 ARQ",
+                "text": "收到确认才发下一帧，超时可重发。"
+              }
+            ],
+            "steps": [
+              "画发送方和接收方两根时间线。",
+              "标上发送、传播和确认时间。",
+              "发送时长除以整个往返周期。"
+            ],
+            "question": "确认丢失，重发的旧帧怎样避免交付两次？",
+            "answer": "接收方按序号识别旧帧，可再次回复确认。"
+          }
+        },
+        {
+          "id": "04",
+          "title": "数据链路层Ⅱ：共享介质与以太网",
+          "summary": "理解共享介质竞争、交换机转发与 VLAN 的作用范围。",
+          "minutes": 28,
+          "markdown": "content/chapters/network/04.md",
+          "quiz": "content/quizzes/network/04.json",
+          "preview": {
+            "title": "交换机怎样转发",
+            "points": [
+              {
+                "title": "读源地址",
+                "text": "记下源 MAC 来自哪个端口。"
+              },
+              {
+                "title": "查目的地址",
+                "text": "已知则选出口，未知则在 VLAN 内泛洪。"
+              },
+              {
+                "title": "注意入口",
+                "text": "泛洪也要排除帧的入端口。"
+              }
+            ],
+            "steps": [
+              "先画端口和 VLAN。",
+              "从收到的帧更新源地址表项。",
+              "查目的地址，用更新后的表继续。"
+            ],
+            "question": "A 第一次发给 B，交换机先学到谁？",
+            "answer": "先学 A，因为 A 是这一帧的源地址。"
+          }
+        },
+        {
+          "id": "05",
+          "title": "网络层：寻址、转发与路由",
+          "summary": "把 IP 前缀、下一跳、路由计算和常见辅助协议串成完整一章。",
+          "minutes": 37,
+          "markdown": "content/chapters/network/05.md",
+          "quiz": "content/quizzes/network/05.json",
+          "preview": {
+            "title": "IP 怎样找到下一跳",
+            "points": [
+              {
+                "title": "先找匹配",
+                "text": "同一个目的 IP 可以匹配多条路由。"
+              },
+              {
+                "title": "再选最长",
+                "text": "匹配项里前缀最长的优先。"
+              },
+              {
+                "title": "区分两层地址",
+                "text": "第一跳的 MAC 可能属于网关。"
+              }
+            ],
+            "steps": [
+              "用掩码找出所有匹配项。",
+              "优先选前缀长度最大的那一项。",
+              "写清出口、下一跳和要解析的 MAC。"
+            ],
+            "question": "10.8.39.7 同时匹配 /16 和 /20，应选哪一条？",
+            "answer": "选 /20。它匹配的地址范围更小。"
+          }
+        },
+        {
+          "id": "06",
+          "title": "传输层",
+          "summary": "从端口分用理解 UDP、TCP 可靠传输、流量控制与拥塞控制。",
+          "minutes": 32,
+          "markdown": "content/chapters/network/06.md",
+          "quiz": "content/quizzes/network/06.json",
+          "preview": {
+            "title": "TCP 怎样确认数据",
+            "points": [
+              {
+                "title": "按字节编号",
+                "text": "TCP 序号随着数据字节推进。"
+              },
+              {
+                "title": "ACK 看缺口",
+                "text": "ACK 是下一个期待的字节序号。"
+              },
+              {
+                "title": "窗口取较小值",
+                "text": "收端容量和路径拥塞共同限制在途量。"
+              }
+            ],
+            "steps": [
+              "标出每段的首尾字节序号。",
+              "从最早的缺口判断累计 ACK。",
+              "窗口题取 min(rwnd, cwnd) 再减在途量。"
+            ],
+            "question": "从序号 8000 连续收到 300 字节，ACK 是多少？",
+            "answer": "ACK = 8300，最后收到的序号为 8299。"
+          }
+        }
+      ],
+      "cover": "assets/covers/network.png"
+    },
+    {
+      "id": "iot-control",
+      "title": "物联网控制",
+      "summary": "从闭环信号的角色开始，接着用模型分析系统，再把控制算法写成每个采样周期都能执行的计算。",
+      "review": "content/review/iot-control/final-review.md",
+      "chapters": [
+        {
+          "id": "01",
+          "title": "自动控制与物联网控制概述",
+          "summary": "把采集、决策、执行和反馈放进同一条控制链。",
+          "minutes": 24,
+          "markdown": "content/chapters/iot-control/01.md",
+          "quiz": "content/quizzes/iot-control/01.json",
+          "preview": {
+            "title": "控制系统怎样闭环",
+            "points": [
+              {
+                "title": "设定值",
+                "text": "告诉系统希望达到什么状态。"
+              },
+              {
+                "title": "执行器",
+                "text": "用风扇等设备实际改变输出。"
+              },
+              {
+                "title": "反馈",
+                "text": "重测温度，再决定下一次动作。"
+              }
+            ],
+            "steps": [
+              "圈出目标、测量量和执行器。",
+              "画出测量回到控制器的方向。",
+              "检查延迟、扰动和断网时的表现。"
+            ],
+            "question": "风扇每天固定开十分钟，中途不测温，是开环还是闭环？",
+            "answer": "对温度而言是开环，控制指令没有使用温度反馈。"
+          }
+        },
+        {
+          "id": "04",
+          "title": "自动控制系统建模",
+          "summary": "从变量、方程和初始条件建立可计算的传递函数与框图。",
+          "minutes": 32,
+          "markdown": "content/chapters/iot-control/04.md",
+          "quiz": "content/quizzes/iot-control/04.json",
+          "preview": {
+            "title": "看懂一阶阶跃响应",
+            "points": [
+              {
+                "title": "增益 K",
+                "text": "输入幅值乘 K，得到最终输出。"
+              },
+              {
+                "title": "时间常数 τ",
+                "text": "零初值时，一次 τ 走完约 63.2%。"
+              },
+              {
+                "title": "核对反馈",
+                "text": "负反馈化简前先认准比较点符号。"
+              }
+            ],
+            "steps": [
+              "先把分母常数项化成 1。",
+              "从 G(s) 读出增益和时间常数。",
+              "用初值、所求时刻与终值交叉检查。"
+            ],
+            "question": "终值是 12，时间常数为 2 秒，2 秒时大约是多少？",
+            "answer": "12×(1−e⁻¹)≈7.59。"
+          }
+        },
+        {
+          "id": "05",
+          "title": "计算机控制算法",
+          "summary": "把采样、保持和离散 PID 连起来，理解程序每拍计算什么。",
+          "minutes": 33,
+          "markdown": "content/chapters/iot-control/05.md",
+          "quiz": "content/quizzes/iot-control/05.json",
+          "preview": {
+            "title": "数字控制每一拍",
+            "points": [
+              {
+                "title": "采样",
+                "text": "按周期测量，当前误差用于本拍。"
+              },
+              {
+                "title": "计算",
+                "text": "积分乘采样周期，差分求导除以它。"
+              },
+              {
+                "title": "限幅",
+                "text": "分别记录计算值和实际执行值。"
+              }
+            ],
+            "steps": [
+              "写出本拍误差、历史误差和采样周期。",
+              "先算增量，再加到上一拍输出。",
+              "进行限幅并处理积分状态。"
+            ],
+            "question": "本次算出 11.3，输出允许 0～10，实际执行多少？",
+            "answer": "执行 10，同时记下发生饱和。"
+          }
+        }
+      ],
+      "cover": "assets/covers/iot-control.png"
+    },
+    {
+      "id": "rfid",
+      "title": "射频识别",
+      "summary": "从一次读标签的完整路径出发，理解能量如何到达芯片、比特如何传回读写器，以及多个标签怎样分别被读出。",
+      "review": "content/review/rfid/final-review.md",
+      "chapters": [
+        {
+          "id": "01",
+          "title": "射频识别技术概述",
+          "summary": "弄清标签、读写器和后台的分工，再比较供能与耦合方式。",
+          "minutes": 24,
+          "markdown": "content/chapters/rfid/01.md",
+          "quiz": "content/quizzes/rfid/01.json",
+          "preview": {
+            "title": "标签怎样变成记录",
+            "points": [
+              {
+                "title": "标签给标识",
+                "text": "无源标签从读写器的场取能。"
+              },
+              {
+                "title": "读写器记录",
+                "text": "同一个标签可能被连续读到。"
+              },
+              {
+                "title": "后台查物品",
+                "text": "结合标签映射、区域与时间判断。"
+              }
+            ],
+            "steps": [
+              "先定义盘点轮次和读区。",
+              "按这次盘点的标签 ID 去重。",
+              "关联后台记录并检查漏读。"
+            ],
+            "question": "读到了 A、B、A、C、B，一共有几个不同 ID？",
+            "answer": "三个，分别是 A、B、C。"
+          }
+        },
+        {
+          "id": "02",
+          "title": "电感耦合方式的射频前端",
+          "summary": "从线圈互感到谐振、取能和负载调制。",
+          "minutes": 33,
+          "markdown": "content/chapters/rfid/02.md",
+          "quiz": "content/quizzes/rfid/02.json",
+          "preview": {
+            "title": "线圈怎样供电和回传",
+            "points": [
+              {
+                "title": "磁场取能",
+                "text": "读写器线圈使标签线圈产生感应电压。"
+              },
+              {
+                "title": "整流供电",
+                "text": "标签芯片使用整流后获得的电能。"
+              },
+              {
+                "title": "负载调制",
+                "text": "标签改变负载，读写器检测到变化。"
+              }
+            ],
+            "steps": [
+              "沿图找供电和回传路径。",
+              "求谐振时先把 L、C 换成 H、F。",
+              "分开测供电能否维持、回传能否读到。"
+            ],
+            "question": "电感不变，电容变成四倍，理想谐振频率怎样变？",
+            "answer": "频率减半，因为 f₀ 与 √C 成反比。"
+          }
+        },
+        {
+          "id": "03",
+          "title": "编码和调制",
+          "summary": "区分数据编码与载波调制，认识同步、频谱和接收判决。",
+          "minutes": 27,
+          "markdown": "content/chapters/rfid/03.md",
+          "quiz": "content/quizzes/rfid/03.json",
+          "preview": {
+            "title": "从波形读出比特",
+            "points": [
+              {
+                "title": "找中点",
+                "text": "曼彻斯特码在每个比特中点跳变。"
+              },
+              {
+                "title": "看方向",
+                "text": "上升和下降对应什么，要按协议约定。"
+              },
+              {
+                "title": "认载波",
+                "text": "ASK 改幅度，FSK 改频率，PSK 改相位。"
+              }
+            ],
+            "steps": [
+              "在波形上标出每个周期。",
+              "只记录三个中点的跳变方向。",
+              "套用题目给出的 0/1 对照。"
+            ],
+            "question": "上升表示 1 时，下降、上升、下降对应什么？",
+            "answer": "010。看的是比特中点。"
+          }
+        },
+        {
+          "id": "04",
+          "title": "数据校验和防碰撞算法",
+          "summary": "分清单帧检错与多标签争用，比较随机时隙和树形分裂。",
+          "minutes": 30,
+          "markdown": "content/chapters/rfid/04.md",
+          "quiz": "content/quizzes/rfid/04.json",
+          "preview": {
+            "title": "多个标签怎样分开读",
+            "points": [
+              {
+                "title": "校验比特",
+                "text": "CRC 检查收到的数据是否有错。"
+              },
+              {
+                "title": "分配回复",
+                "text": "时隙或前缀可以拆开多个标签。"
+              },
+              {
+                "title": "查到一张",
+                "text": "只剩一个响应时就记录该标签。"
+              }
+            ],
+            "steps": [
+              "按前缀列出符合条件的标签。",
+              "有多个响应时继续拆分前缀。",
+              "把单独响应的标签记下来。"
+            ],
+            "question": "00、01、10 同时在场，问前缀 1 会读到谁？",
+            "answer": "只读到 10。前缀 0 的两张要继续拆。"
+          }
+        }
+      ],
+      "cover": "assets/covers/rfid.png"
+    }
+  ]
+}

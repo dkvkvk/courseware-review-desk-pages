@@ -1,0 +1,132 @@
+[
+  {
+    "id": "03-q01",
+    "type": "single",
+    "question": "哪一步约定原始比特如何表现为线路状态和跳变？",
+    "options": [
+      "库存去重",
+      "IP 转发",
+      "编码",
+      "标签整流"
+    ],
+    "answerIndex": 2,
+    "explanation": "编码建立数据值与信号状态变化之间的规则。"
+  },
+  {
+    "id": "03-q02",
+    "type": "single",
+    "question": "ASK 中携带信息的载波参数是什么？",
+    "options": [
+      "频率",
+      "幅度",
+      "相位",
+      "路由前缀"
+    ],
+    "answerIndex": 1,
+    "explanation": "ASK 全称是幅移键控。"
+  },
+  {
+    "id": "03-q03",
+    "type": "single",
+    "question": "FSK 与 PSK 的区别是什么？",
+    "options": [
+      "分别用频率与相位承载信息",
+      "分别用相位与幅度",
+      "都只用幅度",
+      "都只改变数字地址"
+    ],
+    "answerIndex": 0,
+    "explanation": "名称中的 F 对应 frequency，P 对应 phase。"
+  },
+  {
+    "id": "03-q04",
+    "type": "single",
+    "question": "曼彻斯特编码在哪个位置必有跳变？",
+    "options": [
+      "每十个字节的末尾",
+      "奇数帧的开头",
+      "每个载波周期的峰值",
+      "每个比特周期的中点"
+    ],
+    "answerIndex": 3,
+    "explanation": "位内跳变帮助恢复接收时钟。"
+  },
+  {
+    "id": "03-q05",
+    "type": "single",
+    "question": "采用上升表示 1 的示例约定，三个中点为上、上、下，结果是？",
+    "options": [
+      "001",
+      "101",
+      "011",
+      "110"
+    ],
+    "answerIndex": 3,
+    "explanation": "只按每一位中点的方向解码。"
+  },
+  {
+    "id": "03-q06",
+    "type": "single",
+    "question": "NRZ 的长串相同位造成什么典型问题？",
+    "options": [
+      "每位必定产生两个跃迁",
+      "每位都需四种射频频率",
+      "少跳变使时钟恢复变难",
+      "每位自动增加 CRC"
+    ],
+    "answerIndex": 2,
+    "explanation": "接收机需要足够的时间参考。"
+  },
+  {
+    "id": "03-q07",
+    "type": "single",
+    "question": "四种可区分的调制状态直接映射到二进制时，每码元可带多少位？",
+    "options": [
+      "1 bit",
+      "2 bit",
+      "4 bit",
+      "8 bit"
+    ],
+    "answerIndex": 1,
+    "explanation": "2² = 4。"
+  },
+  {
+    "id": "03-q08",
+    "type": "single",
+    "question": "码元率 4,000 Baud、每码元 2 bit，理想映射比特率？",
+    "options": [
+      "8,000 bit/s",
+      "2,000 bit/s",
+      "4,000 bit/s",
+      "16,000 bit/s"
+    ],
+    "answerIndex": 0,
+    "explanation": "在忽略编码协议开销的直接映射下，两者相乘。"
+  },
+  {
+    "id": "03-q09",
+    "type": "single",
+    "question": "接收端根据观测到的载波状态还原符号，属于什么过程？",
+    "options": [
+      "解调和判决",
+      "重新分配标签库存",
+      "计算 IP 前缀",
+      "重新整流供电"
+    ],
+    "answerIndex": 0,
+    "explanation": "先从接收信号提取信息，再选最符合的符号。"
+  },
+  {
+    "id": "03-q10",
+    "type": "single",
+    "question": "下列哪项同时使用编码和调制？",
+    "options": [
+      "只对数据库内容排序",
+      "只把模拟输入接到整流器",
+      "只为文件计算哈希",
+      "先给比特做曼彻斯特编码，再用 ASK 发送"
+    ],
+    "answerIndex": 3,
+    "explanation": "编码先规定跳变，调制再送到射频信道。"
+  }
+]

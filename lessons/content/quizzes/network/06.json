@@ -1,0 +1,132 @@
+[
+  {
+    "id": "06-q01",
+    "type": "single",
+    "question": "同一主机上的两个应用如何区分发给各自的传输层数据？",
+    "options": [
+      "只看网线颜色",
+      "用端口和协议、连接等信息分用",
+      "只看传播距离",
+      "只看 VLAN 名称"
+    ],
+    "answerIndex": 1,
+    "explanation": "接入系统按传输层标识把数据交给目标进程。"
+  },
+  {
+    "id": "06-q02",
+    "type": "single",
+    "question": "TCP 对应用提供什么数据语义？",
+    "options": [
+      "有序字节流",
+      "保留每次 write 的原始边界",
+      "只保证每个报文一次发送",
+      "固定长度图片帧"
+    ],
+    "answerIndex": 0,
+    "explanation": "TCP 应用需在字节流中自行区分消息边界。"
+  },
+  {
+    "id": "06-q03",
+    "type": "single",
+    "question": "UDP 在传输层通常保留哪个边界？",
+    "options": [
+      "作者写作章节边界",
+      "TCP 滑动窗口边界",
+      "物理信号的 Baud 边界",
+      "数据报边界"
+    ],
+    "answerIndex": 3,
+    "explanation": "每个 UDP 数据报是单独的消息单位。"
+  },
+  {
+    "id": "06-q04",
+    "type": "single",
+    "question": "典型 TCP 三次握手的顺序是？",
+    "options": [
+      "ACK → FIN → SYN",
+      "SYN → ACK → FIN",
+      "SYN → SYN+ACK → ACK",
+      "FIN → SYN+ACK → ACK"
+    ],
+    "answerIndex": 2,
+    "explanation": "三次交换同步双方序号并确认。"
+  },
+  {
+    "id": "06-q05",
+    "type": "single",
+    "question": "起始序号 400，从这里连续收到 80 个字节，下一累计 ACK 是？",
+    "options": [
+      "479",
+      "401",
+      "480",
+      "80"
+    ],
+    "answerIndex": 2,
+    "explanation": "ACK 表示下一个期望收到的字节。"
+  },
+  {
+    "id": "06-q06",
+    "type": "single",
+    "question": "接收窗口 rwnd 主要反映什么？",
+    "options": [
+      "主干网 TTL",
+      "接收方可承受的数据量",
+      "链路的电磁传播速度",
+      "网络前缀长度"
+    ],
+    "answerIndex": 1,
+    "explanation": "接收缓存空间限制对方发送节奏。"
+  },
+  {
+    "id": "06-q07",
+    "type": "single",
+    "question": "拥塞窗口 cwnd 的主要控制对象是？",
+    "options": [
+      "网络路径上的负载",
+      "接收端应用文件格式",
+      "每帧的 CRC 多项式",
+      "MAC 地址学习周期"
+    ],
+    "answerIndex": 0,
+    "explanation": "cwnd 随对路径拥挤状况的判断调整。"
+  },
+  {
+    "id": "06-q08",
+    "type": "single",
+    "question": "rwnd=7,000 B、cwnd=5,000 B，在途 2,000 B，简化预算还能发？",
+    "options": [
+      "5,000 B",
+      "2,000 B",
+      "7,000 B",
+      "3,000 B"
+    ],
+    "answerIndex": 3,
+    "explanation": "取两个窗口较小的 5,000，再减已在途 2,000。"
+  },
+  {
+    "id": "06-q09",
+    "type": "single",
+    "question": "在 TCP 中，收到重复字节段时依据什么识别已交付范围？",
+    "options": [
+      "服务端文件名",
+      "IP 地址的前三位",
+      "物理介质类型",
+      "字节序号和接收状态"
+    ],
+    "answerIndex": 3,
+    "explanation": "接收端根据序号避免向应用重复交付。"
+  },
+  {
+    "id": "06-q10",
+    "type": "single",
+    "question": "TCP 某一方向发送 FIN 的主要含义是？",
+    "options": [
+      "整条线路换了速率",
+      "必须立即清空双方所有缓存",
+      "该方向后续不会再发送应用字节",
+      "启用 UDP 广播"
+    ],
+    "answerIndex": 2,
+    "explanation": "TCP 支持两个方向分别结束发送。"
+  }
+]

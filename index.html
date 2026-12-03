@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141817">
+  <meta name="description" content="看图理解计算机网络、物联网控制和射频识别，按章速记与测验。">
+  <title>课件复习台</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#study">跳到学习内容</a>
+  <div class="shell">
+    <aside class="rail" aria-label="课程导航">
+      <a class="brand" href="#/" aria-label="课件复习台首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>课件复习台</span>
+      </a>
+      <nav id="courses" aria-label="选择课程"></nav>
+      <div id="chapter-nav"></div>
+      <div id="rail-progress"></div>
+    </aside>
+    <main class="workspace" id="study" tabindex="-1">
+      <header id="toolbar" class="toolbar"></header>
+      <div id="view" class="view" aria-busy="true">
+        <p class="loading">正在打开课程…</p>
+        <noscript>请启用 JavaScript 以阅读课程和完成测验。</noscript>
+      </div>
+      <p id="storage-message" class="notice" hidden></p>
+    </main>
+  </div>
+  <dialog id="image-dialog" class="image-dialog" aria-label="放大配图">
+    <div class="dialog-header">
+      <span>配图</span>
+      <form method="dialog"><button class="button">关闭</button></form>
+    </div>
+    <div class="image-scroll" tabindex="0" aria-label="配图浏览区"><img id="full-image" alt=""></div>
+    <p id="image-caption"></p>
+  </dialog>
+</body>
+</html>

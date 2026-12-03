@@ -1,0 +1,132 @@
+[
+  {
+    "id": "05-q01",
+    "type": "single",
+    "question": "IPv4 地址有多少位？",
+    "options": [
+      "32",
+      "16",
+      "48",
+      "128"
+    ],
+    "answerIndex": 0,
+    "explanation": "IPv6 为 128 位，IPv4 为 32 位。"
+  },
+  {
+    "id": "05-q02",
+    "type": "single",
+    "question": "10.1.0.0/16 与 10.1.24.0/24 同时匹配 10.1.24.8，应选哪条？",
+    "options": [
+      "10.1.0.0/16",
+      "二者随机",
+      "只选默认路由",
+      "10.1.24.0/24"
+    ],
+    "answerIndex": 3,
+    "explanation": "最长前缀更具体，/24 优先。"
+  },
+  {
+    "id": "05-q03",
+    "type": "single",
+    "question": "普通 /26 IPv4 子网通常可分配多少主机地址？",
+    "options": [
+      "64",
+      "30",
+      "62",
+      "126"
+    ],
+    "answerIndex": 2,
+    "explanation": "64 个地址，扣除网络和广播地址。"
+  },
+  {
+    "id": "05-q04",
+    "type": "single",
+    "question": "主机发往另一个子网，ARP 通常查询谁的 MAC？",
+    "options": [
+      "远端应用服务器",
+      "本地下一跳网关",
+      "远端 DNS 服务器",
+      "任意广播接收者"
+    ],
+    "answerIndex": 1,
+    "explanation": "二层传输到网关，IP 目的地址保持远端。"
+  },
+  {
+    "id": "05-q05",
+    "type": "single",
+    "question": "哪个协议负责动态获取 IP 地址和默认网关等配置？",
+    "options": [
+      "ICMP",
+      "DHCP",
+      "TCP",
+      "CRC"
+    ],
+    "answerIndex": 1,
+    "explanation": "DHCP 通过租约分配地址及配置选项。"
+  },
+  {
+    "id": "05-q06",
+    "type": "single",
+    "question": "什么机制防止 IPv4 分组永远在转发环路中游走？",
+    "options": [
+      "TTL 递减",
+      "序号增加",
+      "改短源地址",
+      "对 MAC 进行哈希"
+    ],
+    "answerIndex": 0,
+    "explanation": "每次路由转发都会扣减 TTL。"
+  },
+  {
+    "id": "05-q07",
+    "type": "single",
+    "question": "报文 TTL 耗尽时，哪种协议可向发送方报告超时？",
+    "options": [
+      "DHCP",
+      "HTTP",
+      "DNS",
+      "ICMP"
+    ],
+    "answerIndex": 3,
+    "explanation": "ICMP 可携带网络层差错报告。"
+  },
+  {
+    "id": "05-q08",
+    "type": "single",
+    "question": "用拓扑图计算最短路径属于什么思路？",
+    "options": [
+      "停等重传",
+      "二层地址学习",
+      "链路状态路由",
+      "正交调制"
+    ],
+    "answerIndex": 2,
+    "explanation": "链路状态系统建立拓扑并执行最短路径计算。"
+  },
+  {
+    "id": "05-q09",
+    "type": "single",
+    "question": "路由器拿到数据包后查询已有表项、选择出接口，这一步是？",
+    "options": [
+      "动态配置地址",
+      "端口扫描",
+      "转发",
+      "应用解码"
+    ],
+    "answerIndex": 2,
+    "explanation": "转发是按已算好的表处理数据包。"
+  },
+  {
+    "id": "05-q10",
+    "type": "single",
+    "question": "NAT 网关区分多个内网连接时常维护什么？",
+    "options": [
+      "改变所有内部链路带宽",
+      "地址和端口的映射",
+      "固定每条链路的 CRC",
+      "统一各端系统的文件名"
+    ],
+    "answerIndex": 1,
+    "explanation": "端口映射允许多条内部连接共享外部地址。"
+  }
+]

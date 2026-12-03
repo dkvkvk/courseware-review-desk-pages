@@ -1,0 +1,132 @@
+[
+  {
+    "id": "04-q01",
+    "type": "single",
+    "question": "经典半双工共享以太网用什么检测同时发送造成的冲突？",
+    "options": [
+      "DNS",
+      "ARP 缓存",
+      "静态路由",
+      "CSMA/CD"
+    ],
+    "answerIndex": 3,
+    "explanation": "CD 指 Collision Detection。"
+  },
+  {
+    "id": "04-q02",
+    "type": "single",
+    "question": "为什么无线局域网常采用碰撞避免？",
+    "options": [
+      "无线网不能检测信道忙",
+      "无线通信没有传播时延",
+      "发射时很难可靠听出碰撞，还可能有隐藏节点",
+      "无线介质只能使用电路交换"
+    ],
+    "answerIndex": 2,
+    "explanation": "无线设备对竞争者的可见范围有限。"
+  },
+  {
+    "id": "04-q03",
+    "type": "single",
+    "question": "收到一个帧，二层交换机从哪个字段学习端口对应关系？",
+    "options": [
+      "目的 MAC 地址",
+      "源 MAC 地址",
+      "源 TCP 端口",
+      "HTTP 状态码"
+    ],
+    "answerIndex": 1,
+    "explanation": "源 MAC 告诉交换机该设备正从哪个端口发送。"
+  },
+  {
+    "id": "04-q04",
+    "type": "single",
+    "question": "在表为空且 A→B 的帧到达时，交换机会如何处理？",
+    "options": [
+      "先学习 A，再向同 VLAN 其他可用端口泛洪",
+      "先学习 B，再只发到入端口",
+      "只发送给路由器",
+      "一律丢弃"
+    ],
+    "answerIndex": 0,
+    "explanation": "未知目的单播需要在广播域内寻找路径。"
+  },
+  {
+    "id": "04-q05",
+    "type": "single",
+    "question": "目的 MAC 已知且不在入端口时，典型二层交换行为是什么？",
+    "options": [
+      "转发到目标匹配端口",
+      "向全部 VLAN 广播",
+      "用 TCP 三次握手等待",
+      "发回同一个入端口"
+    ],
+    "answerIndex": 0,
+    "explanation": "已知单播不需要泛洪。"
+  },
+  {
+    "id": "04-q06",
+    "type": "single",
+    "question": "同一交换机的两个不同 VLAN 要互访，通常需要什么？",
+    "options": [
+      "另一个相同 MAC 地址",
+      "让两端使用 CSMA/CD",
+      "只提高物理速率",
+      "三层路由功能"
+    ],
+    "answerIndex": 3,
+    "explanation": "不同 VLAN 是不同的二层转发域。"
+  },
+  {
+    "id": "04-q07",
+    "type": "single",
+    "question": "全双工点对点交换链路需要进行哪项共享总线的机制？",
+    "options": [
+      "必须全程侦测碰撞",
+      "每帧都先进行随机退避",
+      "通常不需要 CSMA/CD",
+      "必须由其他交换机发时钟令牌"
+    ],
+    "answerIndex": 2,
+    "explanation": "收发独立，不存在同一共享总线争用。"
+  },
+  {
+    "id": "04-q08",
+    "type": "single",
+    "question": "交换机互联链路承载多个 VLAN 时，通常用什么区分？",
+    "options": [
+      "TCP 窗口",
+      "VLAN 标签",
+      "IP 数据包 TTL",
+      "CRC 多项式版本"
+    ],
+    "answerIndex": 1,
+    "explanation": "标签给出帧所属的 VLAN。"
+  },
+  {
+    "id": "04-q09",
+    "type": "single",
+    "question": "主机换到新端口后，交换机通常怎样更新时间到端口映射？",
+    "options": [
+      "依靠 IPv4 TTL 定位",
+      "从新入帧的源地址学习",
+      "只改目标端口上的网卡地址",
+      "永远使用静态旧记录"
+    ],
+    "answerIndex": 1,
+    "explanation": "源地址学习与老化令表适应网络变化。"
+  },
+  {
+    "id": "04-q10",
+    "type": "single",
+    "question": "未知单播的泛洪范围最恰当的描述是？",
+    "options": [
+      "同一 VLAN 内除入端口外的允许端口",
+      "整个互联网",
+      "所有交换机的所有 VLAN",
+      "只发向入端口"
+    ],
+    "answerIndex": 0,
+    "explanation": "二层泛洪不会跨 VLAN 路由。"
+  }
+]

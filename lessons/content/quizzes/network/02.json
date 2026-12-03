@@ -1,0 +1,132 @@
+[
+  {
+    "id": "02-q01",
+    "type": "single",
+    "question": "Baud 表示什么？",
+    "options": [
+      "每秒传输的字节数",
+      "每秒发送的码元数",
+      "频带宽度的 Hz 数",
+      "信号传播速度"
+    ],
+    "answerIndex": 1,
+    "explanation": "波特率计的是码元。"
+  },
+  {
+    "id": "02-q02",
+    "type": "single",
+    "question": "每码元可区分 8 个状态，直接映射时可带多少位？",
+    "options": [
+      "3 bit",
+      "1 bit",
+      "8 bit",
+      "16 bit"
+    ],
+    "answerIndex": 0,
+    "explanation": "2³ = 8。"
+  },
+  {
+    "id": "02-q03",
+    "type": "single",
+    "question": "符号率 2,000 Baud，每码元 2 bit，有效映射速率是多少？",
+    "options": [
+      "1,000 bit/s",
+      "2,000 bit/s",
+      "8,000 bit/s",
+      "4,000 bit/s"
+    ],
+    "answerIndex": 3,
+    "explanation": "码元率与每码元所带比特数相乘。"
+  },
+  {
+    "id": "02-q04",
+    "type": "single",
+    "question": "理想无噪声低通信道 B=1 kHz，二进制码元时最大比特率？",
+    "options": [
+      "1,000 bit/s",
+      "4,000 bit/s",
+      "2,000 bit/s",
+      "1 bit/s"
+    ],
+    "answerIndex": 2,
+    "explanation": "奈奎斯特模型给出 2B log₂2。"
+  },
+  {
+    "id": "02-q05",
+    "type": "single",
+    "question": "香农公式中 10 dB 的功率信噪比转换成线性值是多少？",
+    "options": [
+      "1",
+      "20",
+      "10",
+      "100"
+    ],
+    "answerIndex": 2,
+    "explanation": "10^(10/10)=10。"
+  },
+  {
+    "id": "02-q06",
+    "type": "single",
+    "question": "幅度不变，只改变载波频率来区分状态属于哪一类？",
+    "options": [
+      "幅度调制",
+      "频率调制",
+      "波分复用",
+      "帧校验"
+    ],
+    "answerIndex": 1,
+    "explanation": "载波频率是携带信息的参数。"
+  },
+  {
+    "id": "02-q07",
+    "type": "single",
+    "question": "在一根光纤上用不同波长承载多个信号是？",
+    "options": [
+      "波分复用",
+      "时分复用",
+      "循环冗余校验",
+      "分组确认"
+    ],
+    "answerIndex": 0,
+    "explanation": "波分利用不同光波长共享光纤。"
+  },
+  {
+    "id": "02-q08",
+    "type": "single",
+    "question": "下列哪项直接表示频带宽度？",
+    "options": [
+      "8 Mbit/s",
+      "4 kBaud",
+      "10 km",
+      "3 kHz"
+    ],
+    "answerIndex": 3,
+    "explanation": "频带宽度为频率区间，单位 Hz。"
+  },
+  {
+    "id": "02-q09",
+    "type": "single",
+    "question": "对固定带宽的噪声信道，增多码元状态仍受什么制约？",
+    "options": [
+      "MAC 地址长度",
+      "路由表条数",
+      "IP 前缀长度",
+      "信噪比和信道容量"
+    ],
+    "answerIndex": 3,
+    "explanation": "噪声使状态判别困难，可靠速率受容量约束。"
+  },
+  {
+    "id": "02-q10",
+    "type": "single",
+    "question": "时分复用如何划分资源？",
+    "options": [
+      "按光波长划分传输",
+      "按不同物理线缆独占传输",
+      "不同用户按时隙轮流发送",
+      "按报文校验多项式划分"
+    ],
+    "answerIndex": 2,
+    "explanation": "时分共享同一物理信道的不同时间。"
+  }
+]
